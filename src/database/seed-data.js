@@ -1,0 +1,71 @@
+// Données de démonstration.
+// Les « ref » utilisent les identifiants SQL d'origine ; seed.js les remplace par des ObjectId.
+module.exports = {
+  categories: [
+    { ref: 1, name: 'Informatique', parent: null }, { ref: 2, name: 'Web', parent: 1 },
+    { ref: 3, name: 'JavaScript', parent: 2 }, { ref: 4, name: 'PHP', parent: 2 },
+    { ref: 5, name: 'Bases de données', parent: 1 }, { ref: 6, name: 'Littérature', parent: null },
+    { ref: 7, name: 'Roman africain', parent: 6 }, { ref: 8, name: 'Gestion', parent: null },
+    { ref: 9, name: 'Comptabilité', parent: 8 },
+  ],
+  authors: [
+    { ref: 1, first_name: 'Olympe', last_name: 'Bhêly-Quenum', nationality: 'Béninoise' },
+    { ref: 2, first_name: 'Florent', last_name: 'Couao-Zotti', nationality: 'Béninoise' },
+    { ref: 3, first_name: 'Chinua', last_name: 'Achebe', nationality: 'Nigériane' },
+    { ref: 4, first_name: 'Marijn', last_name: 'Haverbeke', nationality: 'Néerlandaise' },
+    { ref: 5, first_name: 'Kyle', last_name: 'Simpson', nationality: 'Américaine' },
+    { ref: 6, first_name: 'Rasmus', last_name: 'Lerdorf', nationality: 'Danoise' },
+    { ref: 7, first_name: 'Jean-Luc', last_name: 'Hainaut', nationality: 'Belge' },
+    { ref: 8, first_name: 'Aïcha', last_name: 'Dossou', nationality: 'Béninoise' },
+    { ref: 9, first_name: 'Koffi', last_name: 'Agbo', nationality: 'Béninoise' },
+  ],
+  // copies : les exemplaires sont imbriqués dans leur livre
+  books: [
+    { ref: 1, isbn: '978-2-7068-0001-1', title: 'Un piège sans fin', published_year: 1960, category: 7, authors: [1],
+      copies: [['BIB-0001', 'bon', '2023-09-01'], ['BIB-0002', 'abime', '2023-09-01']] },
+    { ref: 2, isbn: '978-2-7068-0002-8', title: 'Notre pain de chaque nuit', published_year: 1998, category: 7, authors: [2],
+      copies: [['BIB-0003', 'neuf', '2024-01-15']] },
+    { ref: 3, isbn: '978-0-385-47454-2', title: "Le monde s'effondre", published_year: 1958, category: 7, authors: [3],
+      copies: [['BIB-0004', 'bon', '2022-10-10']] },
+    { ref: 4, isbn: '978-1-59327-950-9', title: 'Eloquent JavaScript', published_year: 2018, category: 3, authors: [4],
+      copies: [['BIB-0005', 'neuf', '2024-02-01'], ['BIB-0006', 'neuf', '2024-02-01'], ['BIB-0007', 'bon', '2023-03-12']] },
+    { ref: 5, isbn: '978-1-49195-019-1', title: "You Don't Know JS Yet", published_year: 2020, category: 3, authors: [5],
+      copies: [['BIB-0008', 'neuf', '2025-01-20']] },
+    { ref: 6, isbn: '978-1-49195-020-7', title: 'Programmer en PHP moderne', published_year: 2021, category: 4, authors: [6],
+      copies: [['BIB-0009', 'bon', '2024-06-05']] },
+    { ref: 7, isbn: '978-2-10-079142-3', title: 'Bases de données : concepts et pratique', published_year: 2019, category: 5, authors: [7],
+      copies: [['BIB-0010', 'bon', '2021-11-30'], ['BIB-0011', 'perdu', '2021-11-30']] },
+    { ref: 8, isbn: '978-2-10-079143-0', title: 'Merise et UML pas à pas', published_year: 2017, category: 5, authors: [7, 8],
+      copies: [['BIB-0012', 'neuf', '2025-03-03']] },
+    { ref: 9, isbn: '978-2-7298-1234-5', title: 'Comptabilité OHADA pour débutants', published_year: 2022, category: 9, authors: [9],
+      copies: [['BIB-0013', 'neuf', '2025-09-01']] },
+    { ref: 10, isbn: '978-2-7298-1235-2', title: 'Développement web au Bénin', published_year: 2024, category: 2, authors: [8, 9],
+      copies: [['BIB-0014', 'neuf', '2025-10-01'], ['BIB-0015', 'neuf', '2025-10-01']] },
+  ],
+  members: [
+    { ref: 1, member_number: 'BC-2027-001', first_name: 'Gaëlle', last_name: 'Houngbo', email: 'gaelle.houngbo@campus.test', phone: '0197000001', level: 'L1' },
+    { ref: 2, member_number: 'BC-2027-002', first_name: 'Dorian', last_name: 'Akpovi', email: 'dorian.akpovi@campus.test', phone: '0197000002', level: 'L2' },
+    { ref: 3, member_number: 'BC-2027-003', first_name: 'Naresh', last_name: 'Kpadonou', email: 'naresh.kpadonou@campus.test', phone: '0197000003', level: 'L2' },
+    { ref: 4, member_number: 'BC-2027-004', first_name: 'Fifa', last_name: 'Sossa', email: 'fifa.sossa@campus.test', phone: '0197000004', level: 'L3' },
+    { ref: 5, member_number: 'BC-2027-005', first_name: 'Rachidatou', last_name: 'Bello', email: 'rachidatou.bello@campus.test', phone: '0197000005', level: 'M1' },
+    { ref: 6, member_number: 'BC-2027-006', first_name: 'Ulrich', last_name: 'Zinsou', email: 'ulrich.zinsou@campus.test', phone: null, level: 'L1' },
+    { ref: 7, member_number: 'BC-STAFF-01', first_name: 'Bernadette', last_name: 'Adjovi', email: 'b.adjovi@campus.test', phone: '0197000007', level: 'staff' },
+  ],
+  // [copy_barcode, member (ref), loaned_at, due_at, returned_at]
+  loans: [
+    ['BIB-0005', 1, '2026-10-01T09:00:00Z', '2026-10-15', '2026-10-12T16:30:00Z'],
+    ['BIB-0008', 2, '2026-10-03T10:00:00Z', '2026-10-17', '2026-10-20T11:00:00Z'],
+    ['BIB-0001', 3, '2026-10-20T14:00:00Z', '2026-11-03', null],
+    ['BIB-0006', 3, '2026-10-25T08:30:00Z', '2026-11-08', null],
+    ['BIB-0010', 4, '2026-11-01T09:15:00Z', '2026-11-15', null],
+    ['BIB-0012', 2, '2026-11-02T15:00:00Z', '2026-11-16', null],
+    ['BIB-0003', 5, '2026-09-15T10:00:00Z', '2026-09-29', '2026-09-28T09:00:00Z'],
+    ['BIB-0014', 1, '2026-11-05T11:00:00Z', '2026-11-19', null],
+    ['BIB-0009', 6, '2026-10-10T13:00:00Z', '2026-10-24', null],
+  ],
+  // Hash bcrypt du mot de passe de démonstration Biblio2027!
+  users: [
+    { email: 'admin@biblio.test', password_hash: '$2b$10$/FWEjuUZU5oHABFDM/yC9eDR.LWMgohQ9IFVqy5zx8ZPTxsz/LXwW', role: 'admin' },
+    { email: 'biblio@biblio.test', password_hash: '$2b$10$/FWEjuUZU5oHABFDM/yC9eDR.LWMgohQ9IFVqy5zx8ZPTxsz/LXwW', role: 'librarian' },
+  ],
+};
